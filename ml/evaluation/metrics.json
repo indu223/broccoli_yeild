@@ -1,0 +1,387 @@
+{
+  "model_type": "MLPRegressor (Scikit-learn)",
+  "architecture": "Input(10) -> Dense(128, ReLU) -> Dense(64, ReLU) -> Dense(32, ReLU) -> Output(1)",
+  "dataset_type": "Synthetic Demonstration Dataset (ICAR/TNAU-calibrated)",
+  "total_samples": 1500,
+  "training_samples": 1200,
+  "testing_samples": 300,
+  "features": [
+    "soil_ph",
+    "nitrogen",
+    "phosphorus",
+    "potassium",
+    "soil_moisture",
+    "organic_carbon",
+    "temperature",
+    "rainfall",
+    "humidity",
+    "farm_area"
+  ],
+  "r2_score": 0.8916,
+  "rmse": 764.64,
+  "mae": 552.0,
+  "training_time_sec": 0.617,
+  "avg_inference_time_ms": 0.0051,
+  "actual_vs_predicted": [
+    {
+      "sample": 1,
+      "actual": 4500.0,
+      "predicted": 4788.7,
+      "error": 288.7
+    },
+    {
+      "sample": 2,
+      "actual": 5295.8,
+      "predicted": 6076.8,
+      "error": 781.0
+    },
+    {
+      "sample": 3,
+      "actual": 7163.7,
+      "predicted": 4907.5,
+      "error": -2256.2
+    },
+    {
+      "sample": 4,
+      "actual": 4500.0,
+      "predicted": 4198.4,
+      "error": -301.6
+    },
+    {
+      "sample": 5,
+      "actual": 4500.0,
+      "predicted": 4445.4,
+      "error": -54.6
+    },
+    {
+      "sample": 6,
+      "actual": 5527.7,
+      "predicted": 4931.6,
+      "error": -596.1
+    },
+    {
+      "sample": 7,
+      "actual": 4500.0,
+      "predicted": 4522.9,
+      "error": 22.9
+    },
+    {
+      "sample": 8,
+      "actual": 4500.0,
+      "predicted": 4729.1,
+      "error": 229.1
+    },
+    {
+      "sample": 9,
+      "actual": 7031.8,
+      "predicted": 6518.2,
+      "error": -513.6
+    },
+    {
+      "sample": 10,
+      "actual": 6337.3,
+      "predicted": 7143.4,
+      "error": 806.1
+    },
+    {
+      "sample": 11,
+      "actual": 5101.4,
+      "predicted": 5635.9,
+      "error": 534.5
+    },
+    {
+      "sample": 12,
+      "actual": 5764.3,
+      "predicted": 5484.9,
+      "error": -279.4
+    },
+    {
+      "sample": 13,
+      "actual": 4789.5,
+      "predicted": 5134.4,
+      "error": 344.9
+    },
+    {
+      "sample": 14,
+      "actual": 5902.5,
+      "predicted": 5478.0,
+      "error": -424.5
+    },
+    {
+      "sample": 15,
+      "actual": 5244.8,
+      "predicted": 5730.3,
+      "error": 485.5
+    },
+    {
+      "sample": 16,
+      "actual": 6463.4,
+      "predicted": 6604.1,
+      "error": 140.7
+    },
+    {
+      "sample": 17,
+      "actual": 6878.3,
+      "predicted": 8980.6,
+      "error": 2102.3
+    },
+    {
+      "sample": 18,
+      "actual": 5505.9,
+      "predicted": 5638.8,
+      "error": 132.9
+    },
+    {
+      "sample": 19,
+      "actual": 6577.1,
+      "predicted": 5674.5,
+      "error": -902.6
+    },
+    {
+      "sample": 20,
+      "actual": 4500.0,
+      "predicted": 4801.9,
+      "error": 301.9
+    },
+    {
+      "sample": 21,
+      "actual": 4500.0,
+      "predicted": 4862.2,
+      "error": 362.2
+    },
+    {
+      "sample": 22,
+      "actual": 6032.7,
+      "predicted": 5537.8,
+      "error": -494.9
+    },
+    {
+      "sample": 23,
+      "actual": 5235.6,
+      "predicted": 4800.9,
+      "error": -434.7
+    },
+    {
+      "sample": 24,
+      "actual": 4500.0,
+      "predicted": 4421.1,
+      "error": -78.9
+    },
+    {
+      "sample": 25,
+      "actual": 4500.0,
+      "predicted": 4507.2,
+      "error": 7.2
+    },
+    {
+      "sample": 26,
+      "actual": 4500.0,
+      "predicted": 5016.0,
+      "error": 516.0
+    },
+    {
+      "sample": 27,
+      "actual": 4500.0,
+      "predicted": 4739.3,
+      "error": 239.3
+    },
+    {
+      "sample": 28,
+      "actual": 4841.5,
+      "predicted": 5119.4,
+      "error": 277.9
+    },
+    {
+      "sample": 29,
+      "actual": 4522.2,
+      "predicted": 4816.3,
+      "error": 294.1
+    },
+    {
+      "sample": 30,
+      "actual": 4500.0,
+      "predicted": 4755.0,
+      "error": 255.0
+    },
+    {
+      "sample": 31,
+      "actual": 4907.8,
+      "predicted": 5075.7,
+      "error": 167.9
+    },
+    {
+      "sample": 32,
+      "actual": 5662.3,
+      "predicted": 5822.7,
+      "error": 160.4
+    },
+    {
+      "sample": 33,
+      "actual": 4500.0,
+      "predicted": 4821.0,
+      "error": 321.0
+    },
+    {
+      "sample": 34,
+      "actual": 5812.3,
+      "predicted": 5381.6,
+      "error": -430.7
+    },
+    {
+      "sample": 35,
+      "actual": 4500.0,
+      "predicted": 4619.9,
+      "error": 119.9
+    },
+    {
+      "sample": 36,
+      "actual": 6532.4,
+      "predicted": 5760.3,
+      "error": -772.1
+    },
+    {
+      "sample": 37,
+      "actual": 4600.0,
+      "predicted": 5244.6,
+      "error": 644.6
+    },
+    {
+      "sample": 38,
+      "actual": 4500.0,
+      "predicted": 4320.4,
+      "error": -179.6
+    },
+    {
+      "sample": 39,
+      "actual": 4500.0,
+      "predicted": 4628.5,
+      "error": 128.5
+    },
+    {
+      "sample": 40,
+      "actual": 8012.5,
+      "predicted": 8867.7,
+      "error": 855.2
+    },
+    {
+      "sample": 41,
+      "actual": 4500.0,
+      "predicted": 4161.9,
+      "error": -338.1
+    },
+    {
+      "sample": 42,
+      "actual": 4864.6,
+      "predicted": 5031.3,
+      "error": 166.7
+    },
+    {
+      "sample": 43,
+      "actual": 7665.0,
+      "predicted": 7586.5,
+      "error": -78.5
+    },
+    {
+      "sample": 44,
+      "actual": 6538.7,
+      "predicted": 6366.6,
+      "error": -172.1
+    },
+    {
+      "sample": 45,
+      "actual": 9231.7,
+      "predicted": 8769.4,
+      "error": -462.3
+    },
+    {
+      "sample": 46,
+      "actual": 4996.3,
+      "predicted": 5022.0,
+      "error": 25.7
+    },
+    {
+      "sample": 47,
+      "actual": 8428.1,
+      "predicted": 9216.6,
+      "error": 788.5
+    },
+    {
+      "sample": 48,
+      "actual": 4500.0,
+      "predicted": 4937.4,
+      "error": 437.4
+    },
+    {
+      "sample": 49,
+      "actual": 4500.0,
+      "predicted": 4392.6,
+      "error": -107.4
+    },
+    {
+      "sample": 50,
+      "actual": 4531.7,
+      "predicted": 5046.9,
+      "error": 515.2
+    },
+    {
+      "sample": 51,
+      "actual": 4674.8,
+      "predicted": 5478.8,
+      "error": 804.0
+    },
+    {
+      "sample": 52,
+      "actual": 7289.4,
+      "predicted": 4870.0,
+      "error": -2419.4
+    },
+    {
+      "sample": 53,
+      "actual": 5773.4,
+      "predicted": 4770.6,
+      "error": -1002.8
+    },
+    {
+      "sample": 54,
+      "actual": 6327.1,
+      "predicted": 5599.4,
+      "error": -727.7
+    },
+    {
+      "sample": 55,
+      "actual": 4500.0,
+      "predicted": 4349.8,
+      "error": -150.2
+    },
+    {
+      "sample": 56,
+      "actual": 10159.5,
+      "predicted": 10720.1,
+      "error": 560.6
+    },
+    {
+      "sample": 57,
+      "actual": 6667.8,
+      "predicted": 5620.3,
+      "error": -1047.5
+    },
+    {
+      "sample": 58,
+      "actual": 4500.0,
+      "predicted": 4856.8,
+      "error": 356.8
+    },
+    {
+      "sample": 59,
+      "actual": 6415.3,
+      "predicted": 5892.4,
+      "error": -522.9
+    },
+    {
+      "sample": 60,
+      "actual": 7018.3,
+      "predicted": 5208.8,
+      "error": -1809.5
+    }
+  ]
+}
