@@ -12,3 +12,7 @@ export default defineConfig({
     setupFiles: "./src/setupTests.js",
   },
 });
+
+preview: {
+  allowedHosts: ['broccoli-frontend-6pwr.onrender.com'],
+},
