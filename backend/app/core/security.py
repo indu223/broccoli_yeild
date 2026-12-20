@@ -59,8 +59,20 @@ def get_current_user(
 def require_roles(allowed_roles: Iterable[str]):
     allowed = set(allowed_roles)
 
-    def role_checker(current_user: User = Depends(get_current_user)) -> User:
+    def role_checker(
+        current_user: User = Depends(get_current_user),
+        db: Session = Depends(get_db),
+    ) -> User:
         if current_user.role not in allowed:
+            log_audit(
+                db,
+                current_user.id,
+                current_user.role,
+                "UNAUTHORIZED_ACCESS",
+                resource_type="endpoint",
+                status_str="DENIED",
+                details=f"required={sorted(allowed)}",
+            )
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
                 detail=f"Access denied. Required role: {', '.join(sorted(allowed))}",
@@ -78,11 +90,13 @@ def log_audit(
     resource_id: Optional[str] = None,
     status_str: str = "SUCCESS",
     details: Optional[str] = None,
+    resource_type: Optional[str] = None,
 ):
     entry = AuditLog(
         user_id=user_id,
         user_role=user_role,
         action=action,
+        resource_type=resource_type,
         resource_id=str(resource_id) if resource_id is not None else None,
         status=status_str,
         details=details,

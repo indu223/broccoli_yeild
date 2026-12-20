@@ -14,6 +14,7 @@ class Settings(BaseSettings):
 
     RATE_LIMIT_PREDICT: str = "60/minute"
     RATE_LIMIT_AUTH: str = "30/minute"
+    ADMIN_INVITE_CODE: str = "QUANTUM-ADMIN-2026"
 
     ML_DIR: Path = Path(__file__).resolve().parents[3] / "ml"
 

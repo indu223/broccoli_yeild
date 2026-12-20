@@ -44,6 +44,8 @@ def system_stats(
 ):
     return {
         "total_users": db.query(User).count(),
+        "total_farmers": db.query(User).filter(User.role == "farmer").count(),
+        "total_officers": db.query(User).filter(User.role == "agri_officer").count(),
         "total_fields": db.query(Field).count(),
         "total_predictions": db.query(PredictionRecord).count(),
         "total_audit_logs": db.query(AuditLog).count(),
@@ -53,10 +55,23 @@ def system_stats(
 @router.get("/audit-logs")
 def get_audit_logs(
     limit: int = 100,
+    role: str = None,
+    action: str = None,
+    status: str = None,
+    user_id: int = None,
     current_user: User = Depends(require_roles(["admin"])),
     db: Session = Depends(get_db),
 ):
-    logs = db.query(AuditLog).order_by(AuditLog.timestamp.desc()).limit(limit).all()
+    q = db.query(AuditLog)
+    if role:
+        q = q.filter(AuditLog.user_role == role)
+    if action:
+        q = q.filter(AuditLog.action.ilike(f"%{action}%"))
+    if status:
+        q = q.filter(AuditLog.status == status)
+    if user_id is not None:
+        q = q.filter(AuditLog.user_id == user_id)
+    logs = q.order_by(AuditLog.timestamp.desc()).limit(limit).all()
     return [
         {
             "id": l.id,

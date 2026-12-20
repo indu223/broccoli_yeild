@@ -7,16 +7,29 @@ from pydantic import BaseModel, EmailStr, Field as PydField, field_validator
 class UserCreate(BaseModel):
     full_name: str = PydField(..., min_length=2, max_length=120)
     email: EmailStr
+    mobile: Optional[str] = PydField(None, max_length=20)
     password: str = PydField(..., min_length=6, max_length=128)
+    confirm_password: Optional[str] = None
     role: Literal["farmer", "agri_officer", "admin"] = "farmer"
     language_pref: Literal["en", "te", "hi"] = "en"
     district: Optional[str] = "Guntur"
     state: Optional[str] = "Andhra Pradesh"
+    # Farmer profile fields
+    village: Optional[str] = None
+    farm_location: Optional[str] = None
+    land_area: Optional[float] = PydField(None, gt=0, le=5000)
+    # Officer profile fields
+    officer_id: Optional[str] = None
+    department: Optional[str] = "Horticulture / Agriculture"
+    assigned_district: Optional[str] = None
+    # Admin invite code
+    admin_invite_code: Optional[str] = None
 
 
 class UserLogin(BaseModel):
     email: EmailStr
     password: str
+    selected_role: Optional[Literal["farmer", "agri_officer", "admin"]] = None
 
 
 class UserResponse(BaseModel):

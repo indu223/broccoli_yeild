@@ -36,6 +36,42 @@ def create_field(
     return FieldResponse.model_validate(field)
 
 
+@router.get("/{field_id}", response_model=FieldResponse)
+def get_field(
+    field_id: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    field = db.query(Field).filter(Field.id == field_id).first()
+    if not field:
+        raise HTTPException(status_code=404, detail="Field not found")
+    if current_user.role == "farmer" and field.owner_id != current_user.id:
+        log_audit(db, current_user.id, current_user.role, "UNAUTHORIZED_ACCESS", resource_id=str(field_id), status_str="DENIED", resource_type="field")
+        raise HTTPException(status_code=403, detail="Not authorized to access this field")
+    return FieldResponse.model_validate(field)
+
+
+@router.put("/{field_id}", response_model=FieldResponse)
+def update_field(
+    field_id: int,
+    payload: FieldCreate,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    field = db.query(Field).filter(Field.id == field_id).first()
+    if not field:
+        raise HTTPException(status_code=404, detail="Field not found")
+    if field.owner_id != current_user.id and current_user.role != "admin":
+        log_audit(db, current_user.id, current_user.role, "UNAUTHORIZED_ACCESS", resource_id=str(field_id), status_str="DENIED", resource_type="field")
+        raise HTTPException(status_code=403, detail="Not authorized to modify this field")
+    for k, v in payload.model_dump().items():
+        setattr(field, k, v)
+    db.commit()
+    db.refresh(field)
+    log_audit(db, current_user.id, current_user.role, "FIELD_UPDATE", resource_id=str(field.id), resource_type="field")
+    return FieldResponse.model_validate(field)
+
+
 @router.delete("/{field_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_field(
     field_id: int,
@@ -46,7 +82,8 @@ def delete_field(
     if not field:
         raise HTTPException(status_code=404, detail="Field not found")
     if field.owner_id != current_user.id and current_user.role != "admin":
+        log_audit(db, current_user.id, current_user.role, "UNAUTHORIZED_ACCESS", resource_id=str(field_id), status_str="DENIED", resource_type="field")
         raise HTTPException(status_code=403, detail="Not authorized to delete this field")
     db.delete(field)
     db.commit()
-    log_audit(db, current_user.id, current_user.role, "FIELD_DELETE", resource_id=str(field_id))
+    log_audit(db, current_user.id, current_user.role, "FIELD_DELETE", resource_id=str(field_id), resource_type="field")

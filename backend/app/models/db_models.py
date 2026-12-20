@@ -15,6 +15,7 @@ class User(Base):
     id = Column(Integer, primary_key=True, index=True)
     full_name = Column(String(120), nullable=False)
     email = Column(String(160), unique=True, index=True, nullable=False)
+    mobile = Column(String(20), nullable=True)
     hashed_password = Column(String(255), nullable=False)
     role = Column(String(30), default="farmer", nullable=False)  # farmer, agri_officer, admin
     language_pref = Column(String(10), default="en", nullable=False)  # en, te, hi
@@ -78,6 +79,7 @@ class AuditLog(Base):
     user_id = Column(Integer, nullable=True, index=True)
     user_role = Column(String(30), nullable=True)
     action = Column(String(80), nullable=False, index=True)
+    resource_type = Column(String(60), nullable=True)
     resource_id = Column(String(80), nullable=True)
     status = Column(String(30), default="SUCCESS", nullable=False)
     details = Column(Text, nullable=True)
@@ -120,6 +122,28 @@ class CalendarTask(Base):
     status = Column(String(30), default="pending", nullable=False)  # pending, completed, skipped, postponed
     notes = Column(Text, nullable=True)
     created_at = Column(DateTime(timezone=True), default=utcnow)
+
+
+class FarmerProfile(Base):
+    __tablename__ = "farmer_profiles"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), unique=True, nullable=False, index=True)
+    village = Column(String(100), nullable=True)
+    district = Column(String(100), nullable=True)
+    state = Column(String(100), nullable=True)
+    farm_location = Column(String(160), nullable=True)
+    land_area = Column(Float, nullable=True)
+
+
+class OfficerProfile(Base):
+    __tablename__ = "officer_profiles"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), unique=True, nullable=False, index=True)
+    officer_id = Column(String(60), nullable=False)
+    department = Column(String(120), nullable=True)
+    assigned_district = Column(String(100), nullable=True)
 
 
 class CropPhotoDiary(Base):

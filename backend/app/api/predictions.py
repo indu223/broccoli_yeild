@@ -218,6 +218,7 @@ def download_prediction_pdf(
     if not record:
         raise HTTPException(status_code=404, detail="Prediction record not found")
     if current_user.role == "farmer" and record.user_id != current_user.id:
+        log_audit(db, current_user.id, current_user.role, "UNAUTHORIZED_ACCESS", resource_id=str(prediction_id), status_str="DENIED", resource_type="prediction_pdf")
         raise HTTPException(status_code=403, detail="Not authorized to access this report")
 
     fert_plan = json.loads(record.fertilizer_plan_json)

@@ -4,9 +4,11 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
+from slowapi.middleware import SlowAPIMiddleware
 from slowapi.util import get_remote_address
+from sqlalchemy import text
 
-from app.api import admin, auth, camera, fields, planning, predictions, weather
+from app.api import admin, auth, camera, fields, planning, predictions, weather, water_quality
 from app.core.config import get_settings
 from app.core.database import Base, SessionLocal, engine
 from app.core.security import hash_password
@@ -81,9 +83,24 @@ def seed_initial_data():
         db.close()
 
 
+def migrate_sqlite_columns():
+    """Safely add newly introduced columns to existing SQLite tables without losing data."""
+    if not settings.DATABASE_URL.startswith("sqlite"):
+        return
+    with engine.connect() as conn:
+        user_cols = {row[1] for row in conn.execute(text("PRAGMA table_info(users)")).fetchall()}
+        if "mobile" not in user_cols:
+            conn.execute(text("ALTER TABLE users ADD COLUMN mobile VARCHAR(20)"))
+        audit_cols = {row[1] for row in conn.execute(text("PRAGMA table_info(audit_logs)")).fetchall()}
+        if "resource_type" not in audit_cols:
+            conn.execute(text("ALTER TABLE audit_logs ADD COLUMN resource_type VARCHAR(60)"))
+        conn.commit()
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     Base.metadata.create_all(bind=engine)
+    migrate_sqlite_columns()
     seed_initial_data()
     try:
         ml_service.load_artifacts()
@@ -95,11 +112,13 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title=settings.APP_NAME, version="1.0.0", lifespan=lifespan)
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+app.add_middleware(SlowAPIMiddleware)
 
 origins = [o.strip() for o in settings.CORS_ORIGINS.split(",") if o.strip()]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
+    allow_origin_regex=".*",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -121,6 +140,7 @@ app.include_router(weather.router, prefix="/api/v1")
 app.include_router(admin.router, prefix="/api/v1")
 app.include_router(planning.router, prefix="/api/v1")
 app.include_router(camera.router, prefix="/api/v1")
+app.include_router(water_quality.router, prefix="/api/v1")
 
 
 @app.get("/health")
