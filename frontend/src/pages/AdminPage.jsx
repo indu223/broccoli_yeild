@@ -7,17 +7,24 @@ export default function AdminPage() {
   const [stats, setStats] = useState(null);
   const [users, setUsers] = useState([]);
   const [logs, setLogs] = useState([]);
+  const [roleFilter, setRoleFilter] = useState("");
+  const [actionFilter, setActionFilter] = useState("");
+  const [statusFilter, setStatusFilter] = useState("");
 
   const load = () => {
     api.get("/admin/stats").then((r) => setStats(r.data)).catch(() => {});
     api.get("/admin/users").then((r) => setUsers(r.data)).catch(() => {});
-    api.get("/admin/audit-logs?limit=30").then((r) => setLogs(r.data)).catch(() => {});
+    const params = new URLSearchParams({ limit: "100" });
+    if (roleFilter) params.set("role", roleFilter);
+    if (actionFilter) params.set("action", actionFilter);
+    if (statusFilter) params.set("status", statusFilter);
+    api.get(`/admin/audit-logs?${params.toString()}`).then((r) => setLogs(r.data)).catch(() => {});
   };
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => { load(); }, [roleFilter, actionFilter, statusFilter]);
 
-  const changeRole = async (id, role) => {
-    await api.put(`/admin/users/${id}/role`, { role });
+  const changeRole = async (id, role, isActive) => {
+    await api.put(`/admin/users/${id}/role`, { role, is_active: isActive });
     load();
   };
 
@@ -44,6 +51,7 @@ export default function AdminPage() {
               <th className="p-2.5">Name</th>
               <th className="p-2.5">Email</th>
               <th className="p-2.5">Role</th>
+              <th className="p-2.5">Status</th>
             </tr>
           </thead>
           <tbody>
@@ -54,13 +62,25 @@ export default function AdminPage() {
                 <td className="p-2.5">
                   <select
                     value={u.role}
-                    onChange={(e) => changeRole(u.id, e.target.value)}
+                    onChange={(e) => changeRole(u.id, e.target.value, u.is_active)}
                     className="px-2 py-1 border border-gray-300 rounded text-xs"
                   >
                     <option value="farmer">farmer</option>
                     <option value="agri_officer">agri_officer</option>
                     <option value="admin">admin</option>
                   </select>
+                </td>
+                <td className="p-2.5">
+                  <button
+                    onClick={() => changeRole(u.id, u.role, !u.is_active)}
+                    className={`px-2.5 py-1 rounded-full text-xs font-semibold border ${
+                      u.is_active
+                        ? "bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100"
+                        : "bg-red-50 text-red-700 border-red-200 hover:bg-red-100"
+                    }`}
+                  >
+                    {u.is_active ? "Active" : "Inactive"}
+                  </button>
                 </td>
               </tr>
             ))}
@@ -69,7 +89,38 @@ export default function AdminPage() {
       </div>
 
       <div className="bg-white p-5 rounded-xl border border-gray-200 overflow-x-auto">
-        <h2 className="font-bold text-[#14532D] mb-3">Security Audit Logs</h2>
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 className="font-bold text-[#14532D]">Security Audit Logs</h2>
+          <div className="flex gap-2">
+            <select
+              value={roleFilter}
+              onChange={(e) => setRoleFilter(e.target.value)}
+              className="px-2.5 py-1 border border-gray-300 rounded-lg text-xs"
+            >
+              <option value="">All Roles</option>
+              <option value="farmer">farmer</option>
+              <option value="agri_officer">agri_officer</option>
+              <option value="admin">admin</option>
+            </select>
+            <select
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value)}
+              className="px-2.5 py-1 border border-gray-300 rounded-lg text-xs"
+            >
+              <option value="">All Status</option>
+              <option value="SUCCESS">SUCCESS</option>
+              <option value="FAILED">FAILED</option>
+              <option value="DENIED">DENIED</option>
+            </select>
+            <input
+              type="text"
+              placeholder="Filter action (e.g. LOGIN)"
+              value={actionFilter}
+              onChange={(e) => setActionFilter(e.target.value)}
+              className="px-2.5 py-1 border border-gray-300 rounded-lg text-xs"
+            />
+          </div>
+        </div>
         <table className="w-full text-xs text-left">
           <thead className="bg-[#F8FAF5]">
             <tr>

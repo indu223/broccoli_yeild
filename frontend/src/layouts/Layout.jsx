@@ -4,9 +4,10 @@ import { useTranslation } from "react-i18next";
 import {
   Sprout, LayoutDashboard, Calculator, CloudSun, Sliders, FlaskConical,
   Brain, History, MapPin, IndianRupee, FileText, UserCheck, Shield,
-  User, Settings, HelpCircle, LogOut, Menu, X, Globe, CheckSquare, CalendarDays, Box, Camera
+  User, Settings, HelpCircle, LogOut, Menu, X, Globe, CheckSquare, CalendarDays, Box, Camera, Droplets
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import OnboardingModal from "../components/OnboardingModal";
 
 export default function Layout({ children }) {
   const { t, i18n } = useTranslation();
@@ -14,6 +15,12 @@ export default function Layout({ children }) {
   const location = useLocation();
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [showOnboarding, setShowOnboarding] = useState(() => !localStorage.getItem("broccoli_onboarded"));
+
+  const closeOnboarding = () => {
+    localStorage.setItem("broccoli_onboarded", "true");
+    setShowOnboarding(false);
+  };
 
   const changeLang = (lang) => {
     i18n.changeLanguage(lang);
@@ -28,6 +35,7 @@ export default function Layout({ children }) {
     { path: "/predict", label: t("nav.predict"), icon: Sprout, roles: ["farmer", "agri_officer", "admin"] },
     { path: "/fertilizer", label: t("nav.fertilizer"), icon: Calculator, roles: ["farmer", "agri_officer", "admin"] },
     { path: "/weather", label: t("nav.weather"), icon: CloudSun, roles: ["farmer", "agri_officer", "admin"] },
+    { path: "/water-quality", label: "Water Quality Analyzer", icon: Droplets, roles: ["farmer", "agri_officer", "admin"] },
     { path: "/what-if", label: t("nav.whatIf"), icon: Sliders, roles: ["farmer", "agri_officer", "admin"] },
     { path: "/soil", label: t("nav.soil"), icon: FlaskConical, roles: ["farmer", "agri_officer", "admin"] },
     { path: "/explainability", label: t("nav.explainability"), icon: Brain, roles: ["farmer", "agri_officer", "admin"] },
@@ -44,6 +52,13 @@ export default function Layout({ children }) {
 
   return (
     <div className="min-h-screen flex bg-[#F4F7F2] text-[#111827]">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#14532D] focus:text-white focus:rounded-lg"
+      >
+        Skip to main content
+      </a>
+      <OnboardingModal isOpen={showOnboarding} onClose={closeOnboarding} />
       {/* Mobile overlay */}
       {sidebarOpen && (
         <div
@@ -96,7 +111,18 @@ export default function Layout({ children }) {
           })}
         </nav>
 
-        <div className="p-3 border-t border-white/10">
+        <div className="p-3 border-t border-white/10 space-y-1">
+          <button
+            type="button"
+            onClick={() => {
+              setSidebarOpen(false);
+              setShowOnboarding(true);
+            }}
+            className="w-full flex items-center gap-3 px-3.5 py-2 rounded-xl text-xs font-semibold text-emerald-200 hover:bg-white/10 transition-colors"
+          >
+            <HelpCircle className="w-4 h-4" />
+            <span>Take a Tour</span>
+          </button>
           <button
             onClick={() => {
               logout();
@@ -160,7 +186,7 @@ export default function Layout({ children }) {
           </div>
         </header>
 
-        <main className="flex-1 p-4 md:p-7 max-w-7xl w-full mx-auto">{children}</main>
+        <main id="main-content" className="flex-1 p-4 md:p-7 max-w-7xl w-full mx-auto">{children}</main>
       </div>
     </div>
   );

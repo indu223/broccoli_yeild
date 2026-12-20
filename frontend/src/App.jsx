@@ -17,6 +17,7 @@ import AdminPage from "./pages/AdminPage";
 import CalendarPage from "./pages/CalendarPage";
 import Growth3DPage from "./pages/Growth3DPage";
 import CameraAssistantPage from "./pages/CameraAssistantPage";
+import WaterQualityPage from "./pages/WaterQualityPage";
 import {
   FertilizerPage,
   SoilAnalysisPage,
@@ -58,6 +59,7 @@ export default function App() {
           <Route path="/calendar" element={<Protected><CalendarPage /></Protected>} />
           <Route path="/growth-3d" element={<Protected><Growth3DPage /></Protected>} />
           <Route path="/camera" element={<Protected><CameraAssistantPage /></Protected>} />
+          <Route path="/water-quality" element={<Protected><WaterQualityPage /></Protected>} />
           <Route path="/profile" element={<Protected><ProfilePage /></Protected>} />
           <Route path="/settings" element={<Protected><SettingsPage /></Protected>} />
           <Route path="/help" element={<Protected><HelpPage /></Protected>} />

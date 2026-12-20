@@ -10,10 +10,12 @@ export function AuthProvider({ children }) {
   });
   const [loading, setLoading] = useState(false);
 
-  const login = async (email, password) => {
+  const login = async (email, password, selectedRole = null) => {
     setLoading(true);
     try {
-      const res = await api.post("/auth/login", { email, password });
+      const payload = { email, password };
+      if (selectedRole) payload.selected_role = selectedRole;
+      const res = await api.post("/auth/login", payload);
       localStorage.setItem("broccoli_token", res.data.access_token);
       localStorage.setItem("broccoli_user", JSON.stringify(res.data.user));
       setUser(res.data.user);
@@ -37,6 +39,10 @@ export function AuthProvider({ children }) {
   };
 
   const logout = () => {
+    const token = localStorage.getItem("broccoli_token");
+    if (token) {
+      api.post("/auth/logout").catch(() => {});
+    }
     localStorage.removeItem("broccoli_token");
     localStorage.removeItem("broccoli_user");
     setUser(null);
